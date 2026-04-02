@@ -1,0 +1,18 @@
+services:
+  local-embeddings:
+    image: ghcr.io/deltrivx/local-embeddings-api:latest
+    container_name: local-embeddings-api
+    restart: unless-stopped
+    ports:
+      - "5010:4010"
+    environment:
+      EMBEDDING_MODEL: BAAI/bge-m3
+      API_KEY: local-embed-key
+      HF_HOME: /models/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /models/sentence-transformers
+      TRANSFORMERS_CACHE: /models/transformers
+      OMP_NUM_THREADS: 8
+      TOKENIZERS_PARALLELISM: false
+    volumes:
+      - ./models:/models
+      - ./logs:/logs
