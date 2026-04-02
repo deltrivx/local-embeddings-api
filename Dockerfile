@@ -13,8 +13,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
+COPY requirements.txt /app/requirements.txt
+
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch && \
-    pip install -r requirements.txt
+    pip install -r /app/requirements.txt
 
 COPY app.py /app/app.py
 
